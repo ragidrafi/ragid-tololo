@@ -78,7 +78,8 @@ function splitCSVLines(text: string): string[] {
 }
 
 export async function fetchCSV(url: string, hasHeaders = true): Promise<CSVRow[]> {
-  const res = await fetch(url);
+  const bustUrl = `${url}&t=${Date.now()}`;
+  const res = await fetch(bustUrl, { cache: "no-store" });
   if (!res.ok) throw new Error(`CSV fetch failed: ${res.status}`);
   const text = await res.text();
 

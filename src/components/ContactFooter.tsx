@@ -3,6 +3,7 @@ import { useSiteData } from "@/contexts/SiteDataContext";
 import { Phone, Mail, MapPin, Linkedin, Globe } from "lucide-react";
 import { Link } from "react-router-dom";
 import SectionWatermark from "@/components/SectionWatermark";
+import The24mCredit from "@/components/The24mCredit";
 import logo from "@/assets/logo-ragid-new.png";
 import footerLogo from "@/assets/logo-ragid-new.png";
 
@@ -173,9 +174,14 @@ const ContactFooter = () => {
             </div>
           </div>
 
-          <div className="mt-10 pt-6 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-secondary-foreground/70">
-            <span>{footer.copyright}</span>
-            <Link to="/privacy-policy" className="hover:text-secondary-foreground transition-colors">
+          {/* Bottom row: copyright · THE 24/M GROUP credit · privacy policy.
+              From sm up a 3-column grid keeps the credit truly centred
+              between the two (RTL: copyright at the right, privacy at the
+              left). Below sm: three centred rows in the same order. */}
+          <div className="mt-10 pt-6 border-t border-white/20 flex flex-col items-center gap-3 text-sm text-secondary-foreground/70 sm:grid sm:grid-cols-[1fr_auto_1fr]">
+            <span className="sm:justify-self-start">{footer.copyright}</span>
+            <The24mCredit />
+            <Link to="/privacy-policy" className="hover:text-secondary-foreground transition-colors sm:justify-self-end">
               מדיניות פרטיות
             </Link>
           </div>

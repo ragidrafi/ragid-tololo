@@ -121,3 +121,45 @@
     background-clip: padding-box;
   }
 }
+
+/* THE 24/M GROUP footer credit (src/components/The24mCredit.tsx). The logo
+   file is served from public/ on the same origin: a CSS mask from another
+   origin would need CORS. Colour comes from the footer's bottom row via
+   currentColor. */
+@layer components {
+  .t24m-credit {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .t24m-credit__logo {
+    display: inline-block;
+    height: 9px;
+    aspect-ratio: 1117 / 96;
+    background-color: currentColor;
+    transition: background-color 0.2s ease;
+    -webkit-mask: url("/the24m-credit-logo.png") center / contain no-repeat;
+    mask: url("/the24m-credit-logo.png") center / contain no-repeat;
+  }
+  /* No underline on hover; the logo turns the agency lavender (#9F8FC4). */
+  .t24m-credit:hover .t24m-credit__logo,
+  .t24m-credit:focus-visible .t24m-credit__logo {
+    background-color: #9f8fc4;
+  }
+  .t24m-credit:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+}
+@media (forced-colors: active) {
+  .t24m-credit__logo {
+    background-color: CanvasText;
+  }
+}
